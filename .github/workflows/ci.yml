@@ -56,7 +56,9 @@ jobs:
           pip install -r requirements.txt
 
       - name: Ejecutar pruebas
-        run: python manage.py test
+        run: |
+          EDICION=BASICA python manage.py test -v 2
+          EDICION=PREMIUM python manage.py test -v 2
 
       - name: Empaquetar aplicación
         run: |
