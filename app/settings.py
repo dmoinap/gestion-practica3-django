@@ -141,3 +141,10 @@ if os.getenv("RENDER") == "true":
     DEBUG = False
     SECRET_KEY = os.environ["SECRET_KEY"]
     ALLOWED_HOSTS = [os.environ["RENDER_EXTERNAL_HOSTNAME"]]
+
+
+# Configuración para el despliegue en Render
+if os.getenv("RENDER") == "true":
+    DEBUG = False
+    SECRET_KEY = os.environ["SECRET_KEY"]
+    ALLOWED_HOSTS = [os.environ["RENDER_EXTERNAL_HOSTNAME"]]
