@@ -1,16 +1,21 @@
-
 name: Django CI
 
 on:
   push:
-    branches: [ "ci-setup" ]
+    branches:
+      - "ci-setup"
+      - "main"
+      - "develop"
+      - "feature/**"
   pull_request:
-    branches: [ "ci-setup" ]
+    branches:
+      - "ci-setup"
+      - "main"
+      - "develop"
 
 jobs:
   test:
     runs-on: ubuntu-latest
-
     services:
       postgres:
         image: postgres:17
@@ -52,3 +57,20 @@ jobs:
 
       - name: Ejecutar pruebas
         run: python manage.py test
+
+      - name: Empaquetar aplicación
+        run: |
+          tar -czf django-app.tar.gz \
+            --exclude=.git \
+            --exclude=.venv \
+            --exclude=.env \
+            --exclude=__pycache__ \
+            --exclude='*.pyc' \
+            .
+
+      - name: Guardar artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: django-app
+          path: django-app.tar.gz
+          retention-days: 7
