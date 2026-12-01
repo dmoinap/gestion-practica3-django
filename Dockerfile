@@ -22,6 +22,10 @@ COPY . .
 
 EXPOSE 8000
 
-RUN python manage.py collectstatic --noinput
+# collectstatic no usa la base de datos, pero settings.py exige DB_* y SECRET_KEY.
+# Se pasan valores dummy solo a este paso; los reales se inyectan en tiempo de ejecución.
+RUN DB_NAME=build DB_USER=build DB_PASSWORD=build DB_HOST=localhost DB_PORT=5432 \
+    SECRET_KEY=build-only-not-secret \
+    python manage.py collectstatic --noinput
 
 CMD ["sh", "-c", "python manage.py migrate --noinput && exec python manage.py runserver 0.0.0.0:${PORT:-8000} --noreload"]
