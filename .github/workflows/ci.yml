@@ -60,7 +60,7 @@ jobs:
 
       - name: Empaquetar aplicación
         run: |
-          tar -czf django-app.tar.gz \
+          tar -czf /tmp/django-app.tar.gz \
             --exclude=.git \
             --exclude=.venv \
             --exclude=.env \
@@ -72,5 +72,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: django-app
-          path: django-app.tar.gz
+          path: /tmp/django-app.tar.gz
           retention-days: 7
