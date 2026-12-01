@@ -76,8 +76,3 @@ class EmpresaModelTest(TestCase):
             run="22222222-2"
         )
         self.assertEqual(Empresa.objects.count(), count_inicial + 1)
-
-
-class PruebaFalloIntencional(TestCase):
-    def test_fallo_intencional(self):
-        self.assertEqual(1, 2)
