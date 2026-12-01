@@ -28,6 +28,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -101,7 +102,7 @@ USE_I18N = True
 
 USE_TZ = True
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 STATICFILES_DIRS = [os.path.join(BASE_DIR, 'app/static')]
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
@@ -119,3 +120,25 @@ REST_FRAMEWORK = {
         'rest_framework.permissions.IsAuthenticated',
     ],
 }
+
+
+# Configuración de la variabilidad del software
+import os
+from django.core.exceptions import ImproperlyConfigured
+
+EDICION = os.getenv("EDICION", "BASICA").strip().upper()
+
+if EDICION not in ("BASICA", "PREMIUM"):
+    raise ImproperlyConfigured(
+        "EDICION debe ser BASICA o PREMIUM"
+    )
+
+HABILITAR_GRAPHQL = EDICION == "PREMIUM"
+HABILITAR_MENSAJES = EDICION == "PREMIUM"
+
+
+# Configuración para el despliegue en Render
+if os.getenv("RENDER") == "true":
+    DEBUG = False
+    SECRET_KEY = os.environ["SECRET_KEY"]
+    ALLOWED_HOSTS = [os.environ["RENDER_EXTERNAL_HOSTNAME"]]
