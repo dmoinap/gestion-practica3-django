@@ -119,3 +119,18 @@ REST_FRAMEWORK = {
         'rest_framework.permissions.IsAuthenticated',
     ],
 }
+
+
+# Configuración de la variabilidad del software
+import os
+from django.core.exceptions import ImproperlyConfigured
+
+EDICION = os.getenv("EDICION", "BASICA").strip().upper()
+
+if EDICION not in ("BASICA", "PREMIUM"):
+    raise ImproperlyConfigured(
+        "EDICION debe ser BASICA o PREMIUM"
+    )
+
+HABILITAR_GRAPHQL = EDICION == "PREMIUM"
+HABILITAR_MENSAJES = EDICION == "PREMIUM"
